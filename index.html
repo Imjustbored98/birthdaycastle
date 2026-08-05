@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magical Pink Kingdom</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #ffe6f0 0%, #ffb6c1 50%, #ff80ab 100%);
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --pink-primary: #ff4081;
+      --pink-dark: #c2185b;
+      --pink-light: #fff0f5;
+      --gold-accent: #ffd700;
+      --text-color: #4a154b;
+      --shadow: 0 8px 32px rgba(255, 105, 180, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Curative', cursive, sans-serif;
+      background: var(--bg-gradient);
+      min-height: 100vh;
+      color: var(--text-color);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Navigation / Universal Elements */
+    .page {
+      display: none;
+      width: 100%;
+      max-width: 900px;
+      animation: fadeIn 0.5s ease-in-out forwards;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-home {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 24px;
+      background: linear-gradient(45deg, #ff69b4, #ff1493);
+      color: white;
+      border: 2px solid #fff;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      text-align: center;
+    }
+
+    .btn-home:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(255, 20, 147, 0.6);
+      background: linear-gradient(45deg, #ff1493, #ff69b4);
+    }
+
+    h1, h2 {
+      text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+      color: var(--pink-dark);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    /* --- HOME PAGE --- */
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(5px);
+      border: 3px solid #fff;
+      border-radius: 20px;
+      padding: 15px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 35px rgba(255, 20, 147, 0.4);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: var(--pink-dark);
+    }
+
+    /* --- PAGE 1: MINI GAME --- */
+    #game-canvas-container {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      height: 400px;
+      background: linear-gradient(to bottom, #2b1055, #7597de, #ffb6c1);
+      border-radius: 20px;
+      border: 4px solid #fff;
+      overflow: hidden;
+      cursor: crosshair;
+      box-shadow: var(--shadow);
+    }
+
+    .star {
+      position: absolute;
+      width: 35px;
+      height: 35px;
+      background: #ffd700;
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      cursor: pointer;
+      animation: fall linear forwards;
+      filter: drop-shadow(0 0 6px #fff);
+    }
+
+    @keyframes fall {
+      to { transform: translateY(420px) rotate(180deg); }
+    }
+
+    .game-stats {
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin: 15px 0;
+      color: var(--pink-dark);
+      background: #fff;
+      padding: 8px 20px;
+      border-radius: 20px;
+    }
+
+    /* --- PAGE 2: STORYBOOK --- */
+    .storybook-container {
+      background: var(--card-bg);
+      border: 4px solid #fff;
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: var(--shadow);
+      max-width: 650px;
+      width: 100%;
+    }
+
+    .storybook-img {
+      max-width: 100%;
+      max-height: 450px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      object-fit: contain;
+    }
+
+    .story-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .story-btn {
+      padding: 10px 18px;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .story-btn:hover { background: #ff1493; }
+
+    /* --- PAGE 3: DISNEY PUNS --- */
+    .puns-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .puns-container img {
+      width: 100%;
+      border-radius: 15px;
+      border: 4px solid #fff;
+      box-shadow: var(--shadow);
+    }
+
+    /* --- PAGE 4: BIRTHDAY --- */
+    .birthday-container img {
+      max-width: 100%;
+      border-radius: 20px;
+      border: 4px solid #fff;
+      box-shadow: var(--shadow);
+    }
+
+    /* --- PAGE 5: FORTUNE SLOT MACHINE --- */
+    .slot-machine {
+      background: var(--card-bg);
+      border: 4px solid #fff;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: var(--shadow);
+    }
+
+    .quote-box {
+      min-height: 120px;
+      background: #fff;
+      border: 2px dashed #ff69b4;
+      border-radius: 15px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--pink-dark);
+      margin: 20px 0;
+      transition: all 0.3s ease;
+    }
+
+    .spin-btn {
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      background: linear-gradient(45deg, #ffd700, #ff8c00);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+      transition: transform 0.2s;
+    }
+
+    .spin-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .spinning {
+      animation: pulse 0.1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HOME PAGE ==================== -->
+  <div id="page-home" class="page active">
+    <h1>✨ Welcome to the Magical Kingdom ✨</h1>
+    <div class="grid-container">
+      
+      <!-- Card 1 -->
+      <div class="card" onclick="navigateTo('page-minigame')">
+        <img src="https://i.postimg.cc/mr8F3DTp/1000058587.gif" alt="Mini Game">
+        <p>Mini game</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card" onclick="navigateTo('page-storybook')">
+        <img src="https://i.postimg.cc/zf0RwBq9/1000058585.gif" alt="Storybook">
+        <p>Storybook</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card" onclick="navigateTo('page-puns')">
+        <img src="https://i.postimg.cc/LsNZkXmj/1000058591.gif" alt="Disney Puns">
+        <p>Disney puns</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="card" onclick="navigateTo('page-birthday')">
+        <img src="https://i.postimg.cc/W4XJm3s5/1000058590.gif" alt="Birthday">
+        <p>It's your birthday today!</p>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="card" onclick="navigateTo('page-fortune')">
+        <img src="https://i.postimg.cc/GpqsP2bf/1000058586.gif" alt="Magical Fortune">
+        <p>Magical Fortune Wheel</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: MINI GAME ==================== -->
+  <div id="page-minigame" class="page">
+    <h2>⭐ Catch the Falling Stars ⭐</h2>
+    <p style="margin-bottom: 10px; font-style: italic;">"The stars have fallen down, we need your help!"</p>
+    
+    <div class="game-stats">Stars Caught: <span id="score">0</span></div>
+    
+    <div id="game-canvas-container"></div>
+
+    <button class="btn-home" onclick="navigateTo('page-home')">Back to Castle</button>
+  </div>
+
+  <!-- ==================== PAGE 2: STORYBOOK ==================== -->
+  <div id="page-storybook" class="page">
+    <h2>📖 The Fairy Tale Book</h2>
+    
+    <div class="storybook-container">
+      <img id="storybook-viewer" src="" alt="Storybook Page">
+      <p style="margin-top: 10px; font-weight: bold;" id="page-indicator">Page 1 of 15</p>
+      
+      <div class="story-controls">
+        <button class="story-btn" onclick="changeStoryPage(-1)">Previous Page</button>
+        <button class="story-btn" onclick="changeStoryPage(1)">Next Page</button>
+      </div>
+    </div>
+
+    <button class="btn-home" onclick="navigateTo('page-home')">Back to Castle</button>
+  </div>
+
+  <!-- ==================== PAGE 3: DISNEY PUNS ==================== -->
+  <div id="page-puns" class="page">
+    <h2>😂 Magical Disney Puns</h2>
+    
+    <div class="puns-container">
+      <img src="https://i.postimg.cc/Hn7q4r15/1000058416.jpg" alt="Pun 1">
+      <img src="https://i.postimg.cc/SxqKRhcC/1000058417.jpg" alt="Pun 2">
+      <img src="https://i.postimg.cc/fbRT7f2b/1000058414.png" alt="Pun 3">
+      <img src="https://i.postimg.cc/SRCyQTRN/1000058415.jpg" alt="Pun 4">
+      <img src="https://i.postimg.cc/L6kHrbGh/1000058418.jpg" alt="Pun 5">
+      <img src="https://i.postimg.cc/VkDzNbYp/1000058419.jpg" alt="Pun 6">
+      <img src="https://i.postimg.cc/TPsGVMW3/1000058420.jpg" alt="Pun 7">
+      <img src="https://i.postimg.cc/KjP2h1p4/1000058421.jpg" alt="Pun 8">
+      <img src="https://i.postimg.cc/2S8fg84M/1000058422.jpg" alt="Pun 9">
+      <img src="https://i.postimg.cc/xdXVTxpp/1000058423.jpg" alt="Pun 10">
+      <img src="https://i.postimg.cc/Xq0RLVjk/1000058413.jpg" alt="Pun 11">
+    </div>
+
+    <button class="btn-home" onclick="navigateTo('page-home')">Back to Castle</button>
+  </div>
+
+  <!-- ==================== PAGE 4: BIRTHDAY ==================== -->
+  <div id="page-birthday" class="page">
+    <h2>🎉 Happy Birthday! 🎉</h2>
+    <div class="birthday-container">
+      <img src="https://i.postimg.cc/RZqDc313/1000055977.gif" alt="Birthday Celebration">
+    </div>
+    <button class="btn-home" onclick="navigateTo('page-home')">Back to Castle</button>
+  </div>
+
+  <!-- ==================== PAGE 5: FORTUNE MACHINE ==================== -->
+  <div id="page-fortune" class="page">
+    <h2>🔮 Magical Fortune Reader</h2>
+    
+    <div class="slot-machine">
+      <p>Click below to reveal your magical wisdom for today!</p>
+      <div class="quote-box" id="quote-display">Press the button to spin the slot machine...</div>
+      <button class="spin-btn" onclick="spinSlotMachine()">✨ Reveal Fortune ✨</button>
+    </div>
+
+    <button class="btn-home" onclick="navigateTo('page-home')">Back to Castle</button>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // Navigation Control
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active');
+      });
+      document.getElementById(pageId).classList.add('active');
+      window.scrollTo(0, 0);
+
+      if (pageId === 'page-minigame') {
+        startGame();
+      } else {
+        stopGame();
+      }
+    }
+
+    // --- MINI GAME LOGIC ---
+    let score = 0;
+    let gameInterval = null;
+    const gameContainer = document.getElementById('game-canvas-container');
+    const scoreDisplay = document.getElementById('score');
+
+    function startGame() {
+      score = 0;
+      scoreDisplay.innerText = score;
+      gameContainer.innerHTML = '';
+      if (gameInterval) clearInterval(gameInterval);
+      
+      gameInterval = setInterval(() => {
+        spawnStar();
+      }, 700);
+    }
+
+    function stopGame() {
+      if (gameInterval) clearInterval(gameInterval);
+      gameContainer.innerHTML = '';
+    }
+
+    function spawnStar() {
+      const star = document.createElement('div');
+      star.className = 'star';
+      
+      // Random Horizontal Position
+      const maxLeft = gameContainer.clientWidth - 40;
+      const randomLeft = Math.floor(Math.random() * maxLeft);
+      star.style.left = randomLeft + 'px';
+      star.style.top = '-40px';
+
+      // Random Speed
+      const duration = Math.random() * 2 + 2; 
+      star.style.animationDuration = duration + 's';
+
+      star.addEventListener('click', () => {
+        score++;
+        scoreDisplay.innerText = score;
+        star.remove();
+      });
+
+      // Remove star after fall finishes
+      star.addEventListener('animationend', () => {
+        star.remove();
+      });
+
+      gameContainer.appendChild(star);
+    }
+
+    // --- STORYBOOK LOGIC ---
+    const storyImages = [
+      "https://i.postimg.cc/tCKfyRQ8/1000058433.png",
+      "https://i.postimg.cc/WzQ928Kw/1000058570.png",
+      "https://i.postimg.cc/T2LvX45h/1000058571.png",
+      "https://i.postimg.cc/t4zL50wM/1000058572.png",
+      "https://i.postimg.cc/nr7W9Nq4/1000058573.png",
+      "https://i.postimg.cc/RZGDt7J2/1000058574.png",
+      "https://i.postimg.cc/T1rk3gXj/1000058575.png",
+      "https://i.postimg.cc/s2qKPwj8/1000058576.png",
+      "https://i.postimg.cc/9QNBVJ7X/1000058577.png",
+      "https://i.postimg.cc/QxfQk0SH/1000058578.png",
+      "https://i.postimg.cc/zBYKXMXr/1000058579.png",
+      "https://i.postimg.cc/289WB38h/1000058580.png",
+      "https://i.postimg.cc/Kz5kc8H0/1000058581.png",
+      "https://i.postimg.cc/xT8JYYyM/1000058582.png",
+      "https://i.postimg.cc/k47GHdg6/1000058603.png"
+    ];
+
+    let currentStoryIndex = 0;
+    const storyViewer = document.getElementById('storybook-viewer');
+    const pageIndicator = document.getElementById('page-indicator');
+
+    function updateStorybook() {
+      storyViewer.src = storyImages[currentStoryIndex];
+      pageIndicator.innerText = `Page ${currentStoryIndex + 1} of ${storyImages.length}`;
+    }
+
+    function changeStoryPage(direction) {
+      currentStoryIndex += direction;
+      if (currentStoryIndex < 0) currentStoryIndex = 0;
+      if (currentStoryIndex >= storyImages.length) currentStoryIndex = storyImages.length - 1;
+      updateStorybook();
+    }
+
+    // Initialize storybook
+    updateStorybook();
+
+    // --- FORTUNE SLOT MACHINE LOGIC ---
+    const quotes = [
+      "“The flower that blooms in adversity is the most rare and beautiful of all.” – Mulan",
+      "“All it takes is faith and trust.” – Peter Pan",
+      "“The past can hurt. But the way I see it, you can either run from it or learn from it.” – The Lion King",
+      "“Today is a good day to try.” – The Hunchback of Notre Dame",
+      "“Just because it’s what’s done, doesn’t mean it’s what should be done.” – Cinderella",
+      "“Some people are worth melting for.” – Frozen",
+      "“The only way to get what you want in this world is through hard work.” – The Princess and the Frog",
+      "“Can anybody be happy if they aren’t free?” – Beauty and the Beast",
+      "“The only thing predictable about life is its unpredictability.” – Ratatouille",
+      "“Remember who you are.” – The Lion King",
+      "“Giving up is for rookies.” – Hercules",
+      "“Your identity is your most valuable possession. Protect it.” – The Incredibles",
+      "“If you can’t say something nice, don’t say nothing at all.” – Bambi",
+      "“Always let your conscience be your guide.” – Pinocchio",
+      "“Ohana means family. Family means nobody gets left behind or forgotten.” – Lilo & Stitch",
+      "“The stars are there to guide us, to inspire us, to remind us to believe in possibility.” – Wish",
+      "“Because it’s not worth winning if you can’t win big.” – The Mighty Ducks",
+      "“You want something done, you’ve got to do it yourself.” – The Little Mermaid",
+      "“Do not be fooled by its commonplace appearance. Like so many things, it is not what is outside, but what is inside that counts.” – Aladdin",
+      "“Practically perfect in every way.” – Mary Poppins",
+      "“Being brave doesn’t mean you go looking for trouble.” – The Lion King",
+      "“To infinity and beyond!” – Toy Story",
+      "“Life’s a little bit messy. We all make mistakes. No matter what type of animal you are, change starts with you.” – Zootopia",
+      "“Whatever choice you make, let it come from your heart.” – The Princess Diaries 2: Royal Engagement",
+      "“Adventure is out there.” – Up",
+      "“I don’t want to survive. I want to live.” – WALL-E",
+      "“Ladies do not start fights, but they can finish them.” – The Aristocats",
+      "“Do you believe in miracles? YES!” – Miracle",
+      "“I’m a damsel, I’m in distress, I can handle this. Have a nice day.” – Hercules",
+      "“It’s up to you how far you go. If you don’t try, you’ll never know.” – The Sword in the Stone",
+      "“If watchin’ is all you’re gonna do, then you’re gonna watch your life go by without ya.” – The Hunchback of Notre Dame",
+      "“Even miracles take a little time.” – Pinocchio",
+      "“You will always be in my heart.” – Tarzan",
+      "“That’s a pie-crust promise. Easily made, easily broken.” – Mary Poppins",
+      "“If you’re going hard enough left, you’ll find yourself turning right.” – Cars",
+      "“A true hero isn’t measured by the size of his strength but by the strength of his heart.” – Hercules",
+      "“Not everyone can become a great artist, but a great artist can come from anywhere.” – Ratatouille",
+      "“Everything is possible. Even the impossible.” – Mary Poppins Returns",
+      "“When life gets you down you know what you’ve gotta do? Just keep swimming.” – Finding Nemo",
+      "“Nothing is more important than our friendship.” – Monsters, Inc.",
+      "“She warned him not to be deceived by appearances, for beauty is found within.” – Beauty and the Beast",
+      "“Let love guide your actions.” – Brother Bear",
+      "“You were my new dream.” – Tangled",
+      "“You’re mad. Bonkers. Off your head. But I’ll tell you a secret, all the best people are.” – Alice in Wonderland",
+      "“The problem is not the problem. The problem is your attitude about the problem. Do you understand?” – Pirates of the Caribbean"
+    ];
+
+    function spinSlotMachine() {
+      const quoteDisplay = document.getElementById('quote-display');
+      quoteDisplay.classList.add('spinning');
+      
+      let counter = 0;
+      const spinInterval = setInterval(() => {
+        const randomIndex = Math.floor(Math.random() * quotes.length);
+        quoteDisplay.innerText = quotes[randomIndex];
+        counter++;
+
+        if (counter > 15) {
+          clearInterval(spinInterval);
+          quoteDisplay.classList.remove('spinning');
+          const finalIndex = Math.floor(Math.random() * quotes.length);
+          quoteDisplay.innerText = quotes[finalIndex];
+        }
+      }, 80);
+    }
+  </script>
+</body>
+</html>
